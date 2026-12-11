@@ -10,3 +10,4 @@ e2e/
 .logs/
 bot/node_modules/
 .DS_Store
+.vercel

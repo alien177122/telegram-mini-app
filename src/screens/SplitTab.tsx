@@ -94,6 +94,9 @@ export function SplitTab({
 
       {view === 'program' ? (
         <div className="split-tab__day-workout">
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => go('breakdown')}>
+            Калькулятор 1ПМ
+          </button>
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => go('constructor')}>
             К сплиту
           </button>
