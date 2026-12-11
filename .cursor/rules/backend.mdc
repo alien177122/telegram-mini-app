@@ -1,0 +1,9 @@
+---
+description: Express API и SQLite сервер Журнала
+globs: server/**/*,packages/shared/**/*
+alwaysApply: false
+---
+- Стек: Express 5 + SQLite в `server/`; бизнес-логика расчётов в `packages/shared`.
+- Новый эндпоинт: скопируй паттерн соседнего роута (auth, ошибки, схема). Валидация на входе, тонкий роутер.
+- Не трогай `gym.db` руками в агент-сессии; схема через существующие миграции/schema.js.
+- После изменений API или shared-расчётов: `npm run typecheck` и `npm test`; для calc/program/journal/split ещё `npm run quality`.

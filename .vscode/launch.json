@@ -1,0 +1,71 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+
+    // ── Веб (Vite) ────────────────────────────────────────────────
+    // Отладка веб-версии — открывает Chrome с source maps
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Web: Chrome (Vite)",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/src",
+      "sourceMapPathOverrides": {
+        "webpack:///./~/*": "${workspaceFolder}/node_modules/*",
+        "webpack:///src/*": "${workspaceFolder}/src/*"
+      }
+    },
+
+    // ── React Native: iOS симулятор ───────────────────────────────
+    // Требует: установленный Radon IDE или React Native Tools,
+    // запущенный Metro (yarn mobile ios).
+    // breakpoints в .tsx файлах работают напрямую.
+    {
+      "name": "RN: iOS Simulator",
+      "type": "reactnativedirect",
+      "request": "launch",
+      "platform": "ios",
+      "target": "simulator",
+      "cwd": "${workspaceFolder}/mobile",
+      "sourceMaps": true,
+      "sourceMapPathOverrides": {
+        "metro://ProjectRoot/*": "${workspaceFolder}/mobile/*"
+      }
+    },
+
+    // ── React Native: Android эмулятор ───────────────────────────
+    {
+      "name": "RN: Android Emulator",
+      "type": "reactnativedirect",
+      "request": "launch",
+      "platform": "android",
+      "target": "emulator",
+      "cwd": "${workspaceFolder}/mobile",
+      "sourceMaps": true
+    },
+
+    // ── Attach к запущенному Metro ────────────────────────────────
+    // Если Metro уже запущен (yarn mobile start),
+    // присоединиться к нему для отладки JS-слоя без перезапуска.
+    {
+      "name": "RN: Attach to Metro",
+      "type": "reactnativedirect",
+      "request": "attach",
+      "cwd": "${workspaceFolder}/mobile",
+      "sourceMaps": true
+    },
+
+    // ── Expo Go: iOS ──────────────────────────────────────────────
+    // Для разработки через Expo Go без нативной сборки
+    {
+      "name": "Expo: iOS (Expo Go)",
+      "type": "reactnativedirect",
+      "request": "launch",
+      "platform": "ios",
+      "target": "simulator",
+      "cwd": "${workspaceFolder}/mobile",
+      "expoHostType": "tunnel",
+      "sourceMaps": true
+    }
+  ]
+}

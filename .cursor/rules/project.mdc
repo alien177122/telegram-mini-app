@@ -1,0 +1,11 @@
+---
+description: Журнал Сплит — суть проекта
+alwaysApply: true
+---
+# Журнал Сплит (Training Calculator / периодизация)
+- Стек: Vite 7 + React 19 + TypeScript (`src/`), общая логика `packages/shared` (calc, program v3, journal, split), API Express 5 + SQLite `server/` (JWT). Старые native/Expo/Electron лежат в `_archive-non-web/`, не трогать.
+- Оболочки: iOS WKWebView `~/Desktop/React/ios/JournalApp` (URL в `Info.plist` → `JournalURL`), Swift-эксперимент `~/Desktop/React/Swith` (Periodization).
+- Команды: `npm run dev` (5173), `npm run server` (3001), `npm run typecheck`, `npm test`, `npm run build`, `npm run quality` для изменений расчётов в `packages/shared`. Туннель: `npm run public`.
+- Перед «готово» прогоняй typecheck и test. При изменениях UI проверяй ширину iPhone 390–430px.
+- Не трогать `gym.db`, `.env*`, `workspace-files/`. Контекст проекта: `memory-bank/ESSENTIALS.md`, остальной memory-bank читай только по необходимости.
+- **UI/дизайн (автоматически):** перед любой UI-правкой читать `memory-bank/mobile-ui-reference.md` и использовать скилл `ui-ux-pro-max` (`~/.cursor/skills/ui-ux-pro-max`) для поиска стилей/палитр/UX-гайдлайнов (поиск: `python3 ~/.cursor/skills/ui-ux-pro-max/scripts/search.py "<query>" --domain style|color|ux`). Эталоны: `memory-bank/reference/`, `docs/design-standards/`.

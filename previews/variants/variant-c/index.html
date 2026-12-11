@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var p = new URLSearchParams(location.search).get('theme');
+          var t = p === 'light' || p === 'dark' ? p : localStorage.getItem('app-theme');
+          if (t !== 'light' && t !== 'dark') t = 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+          document.documentElement.style.colorScheme = t;
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <title>Вариант C — Дашборд-прогрессия</title>
+    <link rel="stylesheet" href="../_lib/tokens.css" />
+    <style>
+      .chart-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      .legend {
+        display: flex;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin-top: 8px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 12px;
+        height: 3px;
+        border-radius: 2px;
+        vertical-align: middle;
+        margin-right: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page stack">
+      <header>
+        <h1>Прогрессия</h1>
+        <p class="sub">1ПМ по тест-неделям и план волны на 8 недель</p>
+      </header>
+
+      <!-- 1. Упражнение -->
+      <div class="chips" id="exChips" role="radiogroup" aria-label="Упражнение"></div>
+
+      <!-- 2–3. Тест (нед 4): вес × повторения -->
+      <div class="field-row">
+        <div class="field">
+          <input id="weight" inputmode="decimal" aria-label="Вес теста, кг" />
+          <span class="unit">кг</span>
+        </div>
+        <div class="field">
+          <input id="reps" inputmode="numeric" aria-label="Повторения теста" />
+          <span class="unit">повт</span>
+        </div>
+      </div>
+
+      <!-- 4. График 1ПМ: прошлый цикл против текущего, тест-недели подсвечены -->
+      <div class="chart">
+        <div class="chart-head">
+          <span class="label">1ПМ по циклам</span>
+          <span class="delta" id="delta"></span>
+        </div>
+        <div id="chartSvg"></div>
+        <div class="legend">
+          <span><i style="background: var(--accent)"></i>текущий</span>
+          <span><i style="background: var(--muted)"></i>прошлый</span>
+          <span
+            ><i style="background: var(--accent); width: 8px; height: 8px; border-radius: 50%"></i
+            >тест-недели</span
+          >
+        </div>
+      </div>
+
+      <!-- 5. План волны, нед 5–12 -->
+      <div class="result" style="padding: 6px 16px">
+        <div class="plan" id="plan"></div>
+      </div>
+
+      <p class="footnote">
+        Прошлый цикл — демо (−7% к текущему 1ПМ). Реальные значения подтягиваются из журнала
+        (test-недели 4/8/12/16 program v3).
+      </p>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

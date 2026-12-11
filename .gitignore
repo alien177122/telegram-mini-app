@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vercel/
+*.db
+releases/
+canon/
+_archive-non-web/
+tests/
+e2e/
+.logs/
+bot/node_modules/
+.DS_Store

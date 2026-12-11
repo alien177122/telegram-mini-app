@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        try {
+          var p = new URLSearchParams(location.search).get('theme');
+          var t = p === 'light' || p === 'dark' ? p : localStorage.getItem('app-theme');
+          if (t !== 'light' && t !== 'dark') t = 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+          document.documentElement.style.colorScheme = t;
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <title>Вариант B — Сплит-центричный</title>
+    <link rel="stylesheet" href="../_lib/tokens.css" />
+    <style>
+      .day-name {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .panel .field {
+        min-height: 48px;
+        padding: 6px 12px;
+      }
+      .panel .field input {
+        font-size: 22px;
+      }
+      .note {
+        font-size: 12px;
+        color: var(--text-secondary);
+        line-height: 1.45;
+        margin-top: 10px;
+      }
+      .map-src {
+        margin-top: 6px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page stack">
+      <header>
+        <h1>Сплит</h1>
+        <p class="sub">Тап по упражнению → расчёт и карта стимула</p>
+      </header>
+
+      <!-- 1. День сплита -->
+      <div class="chips" id="dayChips" role="radiogroup" aria-label="День сплита"></div>
+
+      <!-- 2. Упражнения дня -->
+      <div class="rows" id="rows"></div>
+
+      <p class="footnote">
+        Карты стимула — docs/muscle-maps/muscle-maps.json v0.2.0 (17 записей на 16 упражнений
+        каталога), у каждой честный источник: репо / оценка / антропометрия. Без JSON — доли
+        объёма дня из packages/shared (MUSCLE_CONTRIB).
+      </p>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

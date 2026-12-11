@@ -1,0 +1,12 @@
+---
+description: Использовать при любой работе с UI, CSS, дизайном, графиками и анимацией
+alwaysApply: false
+---
+- Quiet UI: 90% нейтральных тонов, максимум 2 акцента, без градиентов. Шрифт системный (`-apple-system, …, system-ui`).
+- Цвета только через токены `--color-*`, без hex в компонентах. Тёмный фон `#0A0A0B` / `#111113`.
+- Отступы кратны 4px. Радиусы 6/8/12/16/20/24, вложенный радиус = внешний − padding. Размеры шрифта 12/14/16/18/20/24/32/48.
+- Анимации только через transform/opacity, 150–300ms, учитывать `prefers-reduced-motion`.
+- Перед новым экраном смотри эталоны в `memory-bank/reference/` и `docs/design-standards/`.
+- Модальные окна: эталон `memory-bank/reference/progression-dialog-standard.md` (portal в body, backdrop z-index ≥1200, max-width 480px, focus management).
+- Мобильный UI: читать `memory-bank/mobile-ui-reference.md` и использовать скилл `ui-ux-pro-max` для поиска стилей/палитр/UX-гайдлайнов.
+- У графиков и метрик рядом короткое пояснение по-русски, формулы называть (Epley, тоннаж = кг×повторы).
